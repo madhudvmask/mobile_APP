@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\architecture-arkavathi-connect-20261220-124500\\candidate.json",
+    "sha256": "40583e6491720661fd38b53ff654b700d7e7b7983bfb0f859e2e6636f4a7b49a",
+    "bytes": 7034
+  },
+  "artifact": {
+    "path": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\architecture-arkavathi-connect-20261220-124500\\arkavathi-connect-architecture.html",
+    "sha256": "d8293be076560f01236149e5d7483425774a5b9eed04477f5540bb52e400aed5",
+    "bytes": 846696
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\architecture-arkavathi-connect-20261220-124500\\arkavathi-connect-architecture.finalize.json",
+    "summaryReceipt": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\architecture-arkavathi-connect-20261220-124500\\arkavathi-connect-architecture.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\architecture-arkavathi-connect-20261220-124500\\arkavathi-connect-architecture.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 14000,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 2
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "api-fcm",
+            "from": "api_server",
+            "to": "fcm",
+            "label": "send multicast/topic",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "bends": 3,
+          "stretch": 1
+        },
+        {
+          "relationship": {
+            "id": "fcm-app",
+            "from": "fcm",
+            "to": "flutter_app",
+            "label": "push alert",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "bends": 3,
+          "stretch": 1
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "api_server → fcm needs 3 bends: move node api_server or fcm so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "fcm → flutter_app needs 3 bends: move node fcm or flutter_app so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Arkavathi Connect — Resident & Tenant Account Lifecycle",
+    "output": ".archify/lifecycle-arkavathi-connect-account-20261220-125000/arkavathi-connect-account-lifecycle.html",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase"
+  },
+  "mainPath": ["pending", "review", "approved", "active"],
+  "states": [
+    { "id": "pending", "type": "start", "label": "Pending", "sublabel": "registered · login blocked", "tag": "awaiting", "step": "01" },
+    { "id": "review", "type": "decision", "label": "Verification", "sublabel": "Committee or Owner", "tag": "gate", "step": "02" },
+    { "id": "approved", "type": "active", "label": "Approved", "sublabel": "JWT login unlocked", "tag": "verified", "step": "03" },
+    { "id": "active", "type": "success", "label": "Active", "sublabel": "role-scoped app access", "tag": "live", "step": "04" },
+    { "id": "rejected", "type": "failure", "label": "Rejected", "sublabel": "rejectionReason saved", "tag": "blocked" },
+    { "id": "renewed", "type": "active", "label": "Lease Renewed", "sublabel": "validUntil +11m", "tag": "tenant" },
+    { "id": "vacated", "type": "neutral", "label": "Vacated", "sublabel": "tenant access revoked", "tag": "terminal" },
+    { "id": "deleted", "type": "failure", "label": "Deleted", "sublabel": "DELETE /api/auth/me", "tag": "terminal" }
+  ],
+  "transitions": [
+    { "id": "pending-review", "from": "pending", "to": "review", "label": "review" },
+    { "id": "review-approved", "from": "review", "to": "approved", "label": "approve" },
+    { "id": "approved-active", "from": "approved", "to": "active", "label": "login" },
+    { "id": "review-rejected", "from": "review", "to": "rejected", "label": "reject", "variant": "security" },
+    { "id": "rejected-pending", "from": "rejected", "to": "pending", "label": "re-apply", "variant": "dashed" },
+    { "id": "active-renewed", "from": "active", "to": "renewed", "label": "renew", "variant": "dashed" },
+    { "id": "renewed-active", "from": "renewed", "to": "active", "label": "+11m" },
+    { "id": "active-vacated", "from": "active", "to": "vacated", "label": "vacate", "variant": "security" },
+    { "id": "active-deleted", "from": "active", "to": "deleted", "label": "erase", "variant": "security" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Dual Verification Path",
+      "items": [
+        "Plot owners are verified by the Association Committee in /admin",
+        "Tenants can be approved by their Plot Owner or Association Admin",
+        "No sale deed or ID document uploads are stored during onboarding"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Tenant Validity & Renewal",
+      "items": [
+        "Approved tenants carry a validUntil date and approvedBy record",
+        "Owner or Admin can extend validity by +11 months in one click",
+        "Marking a tenant Vacated immediately blocks /api/auth/me & login"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Self-Service Erasure",
+      "items": [
+        "DELETE /api/auth/me fulfills Play Store data-deletion policy",
+        "Removes account credentials and device tokens cleanly",
+        "Rejected registrations retain rejectionReason and allow re-apply"
+      ]
+    }
+  ]
+}

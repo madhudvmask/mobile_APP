@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arkavathi Connect — System Architecture & Trust Boundaries",
+    "locale": "en",
+    "output": ".archify/architecture-arkavathi-connect-20261220-124500/arkavathi-connect-architecture.html",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "resident-flow",
+        "label": "Resident & Mobile Flow",
+        "focus": ["residents", "flutter_app", "auth_guard", "api_server", "sqlite_db"],
+        "note": "Owners (Site No.) & Tenants (Mobile No.) authenticate over HTTPS with JWT HS256 to access layout services."
+      },
+      {
+        "id": "admin-flow",
+        "label": "Committee Admin Flow",
+        "focus": ["committee", "admin_portal", "auth_guard", "api_server", "sqlite_db", "file_storage"],
+        "note": "Committee admins approve residents, publish BDA alerts/polls, inspect private receipts, and export .xlsx reports."
+      },
+      {
+        "id": "external-flow",
+        "label": "Push & Civic Portals",
+        "focus": ["flutter_app", "api_server", "fcm", "civic_portals"],
+        "note": "FCM pushes real-time alerts to mobile devices; Civic Issues redirects directly to official BDA/BBMP/BWSSB/BESCOM portals."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "residents",
+      "type": "external",
+      "label": "Plot Owners & Tenants",
+      "sublabel": "Android / iOS / Web",
+      "pos": [40, 170],
+      "size": [155, 64]
+    },
+    {
+      "id": "committee",
+      "type": "external",
+      "label": "Association Committee",
+      "sublabel": "Admin / Sec / Treasurer",
+      "pos": [40, 380],
+      "size": [155, 64]
+    },
+    {
+      "id": "flutter_app",
+      "type": "frontend",
+      "label": "Arkavathi Connect App",
+      "sublabel": "Flutter 3.50 · EN / KN",
+      "tag": "com.arkavathiconnect.app",
+      "pos": [290, 170],
+      "size": [175, 68]
+    },
+    {
+      "id": "admin_portal",
+      "type": "frontend",
+      "label": "Admin Web Portal",
+      "sublabel": "/admin SPA · XLSX Export",
+      "pos": [290, 380],
+      "size": [175, 64]
+    },
+    {
+      "id": "civic_portals",
+      "type": "external",
+      "label": "Official Civic Portals",
+      "sublabel": "BDA · BBMP · BWSSB · BESCOM",
+      "tag": "Clipboard + External URL",
+      "pos": [290, 24],
+      "size": [175, 64]
+    },
+    {
+      "id": "auth_guard",
+      "type": "security",
+      "label": "Security & Auth Layer",
+      "sublabel": "Helmet · RateLimit · JWT",
+      "tag": "HS256 + bcrypt",
+      "pos": [595, 300],
+      "size": [170, 68]
+    },
+    {
+      "id": "api_server",
+      "type": "backend",
+      "label": "Express 4 REST API",
+      "sublabel": "Node.js :4100 · PDF/XLSX",
+      "pos": [865, 300],
+      "size": [170, 68]
+    },
+    {
+      "id": "sqlite_db",
+      "type": "database",
+      "label": "SQLite WAL Database",
+      "sublabel": "data/arkavathi7.db",
+      "tag": "25 Tables",
+      "pos": [865, 160],
+      "size": [170, 64]
+    },
+    {
+      "id": "file_storage",
+      "type": "database",
+      "label": "File & Private Storage",
+      "sublabel": "uploads/ & uploads/private/",
+      "tag": "Magic-Byte Checked",
+      "pos": [865, 445],
+      "size": [170, 64]
+    },
+    {
+      "id": "fcm",
+      "type": "messagebus",
+      "label": "Firebase FCM Push",
+      "sublabel": "Topics & Device Tokens",
+      "pos": [595, 24],
+      "size": [170, 64]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Node.js Backend Runtime (Port 4100 · HTTPS Behind Proxy)",
+      "wraps": ["auth_guard", "api_server", "sqlite_db", "file_storage"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "residents-app",
+      "from": "residents",
+      "to": "flutter_app",
+      "label": "uses",
+      "variant": "emphasis"
+    },
+    {
+      "id": "committee-admin",
+      "from": "committee",
+      "to": "admin_portal",
+      "label": "manages",
+      "variant": "emphasis"
+    },
+    {
+      "id": "app-civic",
+      "from": "flutter_app",
+      "to": "civic_portals",
+      "label": "grievance redirect",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "app-auth",
+      "from": "flutter_app",
+      "to": "auth_guard",
+      "label": "HTTPS + Bearer JWT",
+      "variant": "security",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "admin-auth",
+      "from": "admin_portal",
+      "to": "auth_guard",
+      "label": "HTTPS + Admin JWT",
+      "variant": "security",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "auth-api",
+      "from": "auth_guard",
+      "to": "api_server",
+      "label": "verified req",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-db",
+      "from": "api_server",
+      "to": "sqlite_db",
+      "label": "SQL (WAL)",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "api-files",
+      "from": "api_server",
+      "to": "file_storage",
+      "label": "media & receipts",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "api-fcm",
+      "from": "api_server",
+      "to": "fcm",
+      "label": "send multicast/topic",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "right"
+    },
+    {
+      "id": "fcm-app",
+      "from": "fcm",
+      "to": "flutter_app",
+      "label": "push alert",
+      "variant": "dashed",
+      "fromSide": "left",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Privacy & Trust Boundaries",
+      "items": [
+        "Registration collects zero sensitive documents (no Sale Deeds, Khata, Aadhaar, or Rental Agreements).",
+        "All resident data routes require JWT HS256; shared directories strip PII via formatResidentDirectory().",
+        "Private files (receipts) live in uploads/private/ behind authenticated /api/private-files/:filename."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Backend & Persistence",
+      "items": [
+        "Single Node.js Express 4 service with built-in node:sqlite (WAL mode, 25 tables).",
+        "Zero-dependency src/xlsxWriter.js for committee Excel exports and pdfkit for site receipts.",
+        "Rate limits: Auth 15/15m, Uploads 30/15m (8 MB cap + magic-byte check), General API 400/15m."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Play Store & External Integrations",
+      "items": [
+        "Public HTML endpoints at /privacy and /delete-account plus in-app password-verified DELETE /api/auth/me.",
+        "FCM gracefully degrades to in-app notification polling when Firebase credentials are not mounted.",
+        "Civic Portal Helper auto-copies complaint text and launches official BDA/BBMP/BWSSB/BESCOM URLs."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "51d700e7-3d4e-402f-ae78-2b79d2ecf8d2",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\erd-arkavathi-connect-20261220-124500\\candidate.json",
+  "output": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\erd-arkavathi-connect-20261220-124500\\arkavathi-connect-erd.html",
+  "specification": {
+    "sha256": "f2341bf1d7e363f6f23ee9ecb272cdab4f2bf4b70045fac05a5efec1f16b24f4",
+    "bytes": 23538
+  },
+  "artifact": {
+    "sha256": "3dbbf15301705213d2fe03f395bafba1e52eb5f31ff5245fca45c5fdc7e62dba",
+    "bytes": 987081
+  }
+}

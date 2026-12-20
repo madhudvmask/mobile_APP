@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: chamundi-greens-api
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+    disk:
+      name: chamundi-data
+      mountPath: /app/data
+      sizeGB: 2

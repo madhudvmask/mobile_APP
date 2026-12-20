@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\erd-arkavathi-connect-20261220-124500\\candidate.json",
+    "sha256": "f2341bf1d7e363f6f23ee9ecb272cdab4f2bf4b70045fac05a5efec1f16b24f4",
+    "bytes": 23538
+  },
+  "artifact": {
+    "path": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\erd-arkavathi-connect-20261220-124500\\arkavathi-connect-erd.html",
+    "sha256": "3dbbf15301705213d2fe03f395bafba1e52eb5f31ff5245fca45c5fdc7e62dba",
+    "bytes": 987081
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\erd-arkavathi-connect-20261220-124500\\arkavathi-connect-erd.finalize.json",
+    "summaryReceipt": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\erd-arkavathi-connect-20261220-124500\\arkavathi-connect-erd.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\erd-arkavathi-connect-20261220-124500\\arkavathi-connect-erd.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 16942,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 2
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "items_resident",
+            "from": "community_items",
+            "to": "residents",
+            "label": "posted by",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "bends": 4,
+          "stretch": 1.091
+        },
+        {
+          "relationship": {
+            "id": "reports_resident",
+            "from": "content_reports",
+            "to": "residents",
+            "label": "flagged by",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "bends": 3,
+          "stretch": 1
+        }
+      ],
+      "truncated": false
+    },
+    "repair": "Advisory only: this mode places or routes these relationships itself. Report them; do not remove relationships or meaning to reduce crossings."
+  }
+}

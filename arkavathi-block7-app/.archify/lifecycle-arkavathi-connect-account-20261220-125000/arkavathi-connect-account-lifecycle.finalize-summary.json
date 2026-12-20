@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "lifecycle",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\lifecycle-arkavathi-connect-account-20261220-125000\\candidate.json",
+    "sha256": "d8adbbee0c220924e69ca91fa6f1c0598a77b9fa35ad949147dcd787c7063753",
+    "bytes": 3404
+  },
+  "artifact": {
+    "path": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\lifecycle-arkavathi-connect-account-20261220-125000\\arkavathi-connect-account-lifecycle.html",
+    "sha256": "cb58e6c8a23a4410b9a0bf72f1d98430a51b7866d2ddb75465ff696288698799",
+    "bytes": 836799
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\lifecycle-arkavathi-connect-account-20261220-125000\\arkavathi-connect-account-lifecycle.finalize.json",
+    "summaryReceipt": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\lifecycle-arkavathi-connect-account-20261220-125000\\arkavathi-connect-account-lifecycle.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\lifecycle-arkavathi-connect-account-20261220-125000\\arkavathi-connect-account-lifecycle.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 17912,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

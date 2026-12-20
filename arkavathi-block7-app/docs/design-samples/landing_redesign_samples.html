@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Arkavathi Connect — Landing Page Design Samples (Flutter-Ready)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: #0F172A;
+    color: #F8FAFC;
+    padding: 36px 40px 44px;
+    width: 1380px;
+  }
+  .board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 18px;
+  }
+  .board-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #FFFFFF;
+  }
+  .board-sub {
+    font-size: 14px;
+    color: #94A3B8;
+    margin-top: 4px;
+  }
+  .badge-flutter {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #7DD3FC;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 34px;
+    align-items: start;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .col-label {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 0 6px;
+  }
+  .col-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  .col-tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.1);
+    color: #CBD5E1;
+  }
+  .col-tag.rec {
+    background: rgba(245, 158, 11, 0.2);
+    color: #FCD34D;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+  }
+  .col-note {
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: #94A3B8;
+    text-align: center;
+    line-height: 1.45;
+    max-width: 370px;
+  }
+
+  /* Phone Frame */
+  .phone {
+    width: 390px;
+    height: 800px;
+    border-radius: 40px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 28px 60px rgba(0,0,0,0.55), 0 0 0 7px #1E293B, 0 0 0 9px rgba(255,255,255,0.08);
+    background: #FFFFFF;
+    color: #142033;
+  }
+  .status-bar {
+    position: absolute;
+    top: 12px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 20;
+  }
+
+  /* Reusable Emblem SVG */
+  .emblem-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===================== DESIGN A: NEXTDOOR SUNRISE PHOTO HERO ===================== */
+  .design-a {
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #0F1E38;
+  }
+  .design-a .bg-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 68%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+  .design-a .scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(15, 30, 56, 0.58) 0%,
+      rgba(23, 48, 84, 0.25) 30%,
+      rgba(23, 48, 84, 0.78) 56%,
+      rgba(15, 30, 56, 0.98) 70%
+    );
+  }
+  .design-a .top-bar {
+    position: relative;
+    z-index: 10;
+    padding: 46px 22px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .design-a .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15, 30, 56, 0.55);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 6px 14px 6px 8px;
+    border-radius: 999px;
+    color: #FFFFFF;
+  }
+  .design-a .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(16, 185, 129, 0.24);
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    color: #A7F3D0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+  }
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34D399;
+    box-shadow: 0 0 8px #34D399;
+  }
+  .design-a .hero-copy {
+    position: relative;
+    z-index: 10;
+    padding: 0 24px;
+    margin-top: auto;
+    margin-bottom: 18px;
+  }
+  .design-a .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(245, 158, 11, 0.22);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #FDE68A;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .design-a h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 34px;
+    line-height: 1.08;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: -0.6px;
+    margin-bottom: 10px;
+  }
+  .design-a h1 span { color: #FBBF24; }
+  .design-a .hero-desc {
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: rgba(255,255,255,0.86);
+    margin-bottom: 14px;
+  }
+  .design-a .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .design-a .glass-chip {
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .design-a .bottom-sheet {
+    position: relative;
+    z-index: 10;
+    background: #FFFFFF;
+    border-radius: 28px 28px 0 0;
+    padding: 22px 24px 26px;
+    box-shadow: 0 -14px 36px rgba(0,0,0,0.25);
+  }
+  .design-a .sheet-stats {
+    display: flex;
+    justify-content: space-between;
+    background: #F4F7FC;
+    border: 1px solid #E2EBF6;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+  }
+  .stat-cell { text-align: center; flex: 1; }
+  .stat-cell + .stat-cell { border-left: 1px solid #DCE5F2; }
+  .stat-num { font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 700; color: #173054; }
+  .stat-lbl { font-size: 10.5px; color: #5D6C82; font-weight: 500; }
+  .btn-primary-a {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1E4273 0%, #2B5EA3 100%);
+    color: #FFFFFF;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 8px 20px rgba(30, 66, 115, 0.32);
+    margin-bottom: 10px;
+  }
+  .btn-secondary-a {
+    width: 100%;
+    height: 48px;
+    border-radius: 14px;
+    background: #FFF7ED;
+    border: 1.5px solid #FDBA74;
+    color: #B45309;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* ===================== DESIGN B: MYGATE / NOBROKERHOOD CAROUSEL ===================== */
+  .design-b {
+    height: 100%;
+    background: #F8FAFE;
+    display: flex;
+    flex-direction: column;
+  }
+  .design-b .curved-hero {
+    position: relative;
+    height: 335px;
+    overflow: hidden;
+    border-bottom-left-radius: 36px;
+    border-bottom-right-radius: 36px;
+    box-shadow: 0 14px 32px rgba(23, 48, 84, 0.16);
+  }
+  .design-b .curved-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .design-b .curved-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(16,35,63,0.48) 0%, rgba(16,35,63,0.12) 45%, rgba(16,35,63,0.72) 100%);
+  }
+  .design-b .hero-top {
+    position: absolute;
+    top: 44px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .design-b .brand-white {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #FFFFFF;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+  }
+  .design-b .lang-chip {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .design-b .hero-caption {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+    right: 22px;
+    color: #FFFFFF;
+  }
+  .design-b .hero-caption .tag {
+    display: inline-block;
+    background: #F59E0B;
+    color: #142033;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .design-b .hero-caption h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    line-height: 1.15;
+    font-weight: 700;
+  }
+  .design-b .body-b {
+    flex: 1;
+    padding: 18px 22px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 99px; background: #CBD5E1; }
+  .dot.active { width: 26px; background: #1E4273; }
+  .feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: auto;
+  }
+  .feat-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: #FFFFFF;
+    border: 1px solid #E5EDF7;
+    border-radius: 16px;
+    padding: 12px 14px;
+    box-shadow: 0 4px 12px rgba(23, 48, 84, 0.04);
+  }
+  .feat-ic {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .feat-ic.amber { background: #FEF3C7; color: #D97706; }
+  .feat-ic.emerald { background: #D1FAE5; color: #059669; }
+  .feat-ic.blue { background: #DBEAFE; color: #2563EB; }
+  .feat-title { font-family: 'Outfit', sans-serif; font-size: 14.5px; font-weight: 700; color: #142033; }
+  .feat-sub { font-size: 11.8px; color: #5D6C82; margin-top: 2px; }
+  .cta-stack-b { margin-top: 16px; }
+  .btn-b-main {
+    width: 100%;
+    height: 52px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0F766E 0%, #1E4273 100%);
+    color: #FFFFFF;
+    font-size: 15.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 22px rgba(15, 118, 110, 0.28);
+    margin-bottom: 10px;
+  }
+  .btn-b-sub {
+    width: 100%;
+    height: 46px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1.5px solid #1E4273;
+    color: #1E4273;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===================== DESIGN C: ELECTRIC CIVIC BENTO ===================== */
+  .design-c {
+    height: 100%;
+    background: linear-gradient(160deg, #0B1B36 0%, #173054 48%, #102B4C 100%);
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+    padding: 46px 22px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .orb-1 {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,158,11,0.34) 0%, rgba(245,158,11,0) 70%);
+    top: -60px;
+    right: -60px;
+  }
+  .orb-2 {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(20,184,166,0.28) 0%, rgba(20,184,166,0) 70%);
+    bottom: 90px;
+    left: -90px;
+  }
+  .c-head {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .c-title-block {
+    position: relative;
+    z-index: 5;
+    margin-bottom: 18px;
+  }
+  .c-kicker {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #5EEAD4;
+    margin-bottom: 6px;
+  }
+  .c-title-block h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  .c-title-block p {
+    font-size: 13px;
+    color: #CBD5E1;
+    margin-top: 7px;
+    line-height: 1.42;
+  }
+  .bento-grid {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    margin-bottom: auto;
+  }
+  .bento-card {
+    border-radius: 18px;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+  }
+  .bento-card.wide {
+    grid-column: span 2;
+    padding: 0;
+    overflow: hidden;
+    height: 136px;
+    position: relative;
+  }
+  .bento-card.wide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .bento-card.wide .wide-cap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(11,27,54,0.88) 0%, rgba(11,27,54,0.22) 70%);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .bento-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-bottom: 7px;
+  }
+  .pill-gold { background: rgba(251, 191, 36, 0.22); color: #FDE68A; }
+  .pill-teal { background: rgba(45, 212, 191, 0.22); color: #99F6E4; }
+  .pill-sky { background: rgba(56, 189, 248, 0.22); color: #BAE6FD; }
+  .pill-rose { background: rgba(251, 113, 133, 0.22); color: #FECDD3; }
+  .bento-h { font-family: 'Outfit', sans-serif; font-size: 14.5px; font-weight: 700; color: #FFFFFF; }
+  .bento-p { font-size: 11px; color: #CBD5E1; margin-top: 3px; line-height: 1.35; }
+  .mini-bar-wrap { margin-top: 8px; }
+  .mini-bar-bg { height: 5px; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+  .mini-bar-fill { height: 100%; width: 78%; background: linear-gradient(90deg, #34D399, #FBBF24); border-radius: 99px; }
+
+  .cta-c { position: relative; z-index: 5; margin-top: 14px; }
+  .btn-c-gold {
+    width: 100%;
+    height: 52px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+    color: #0F172A;
+    font-size: 15.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
+    margin-bottom: 10px;
+  }
+  .btn-c-ghost {
+    width: 100%;
+    height: 46px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+</head>
+<body>
+  <div class="board-header">
+    <div>
+      <div class="board-title">Arkavathi Connect — Landing Page Redesign Options</div>
+      <div class="board-sub">Benchmarked against Nextdoor, MyGate, NoBrokerHood &amp; modern civic apps · Using your existing layout artwork &amp; responsive on Mobile + Web</div>
+    </div>
+    <div class="badge-flutter">100% Native Flutter Widgets · Ready to Build</div>
+  </div>
+
+  <div class="grid">
+    <!-- ==================== OPTION A ==================== -->
+    <div class="col">
+      <div class="col-label">
+        <span class="col-name">Option A · Sunrise Photo Hero</span>
+        <span class="col-tag rec">Recommended</span>
+      </div>
+      <div class="phone">
+        <div class="status-bar" style="color:#FFFFFF;"><span>9:41</span><span>5G · 100%</span></div>
+        <div class="design-a">
+          <img class="bg-photo" src="../../assets/images/arkavathi/arkavathi_now_2026.png" alt="Arkavathi Avenue" />
+          <div class="scrim"></div>
+
+          <div class="top-bar">
+            <div class="brand-pill">
+              <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+                <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" stroke="#FBBF24" stroke-width="3" fill="rgba(255,255,255,0.15)"/>
+                <rect x="21" y="26" width="6" height="16" rx="1.5" fill="#FFFFFF"/>
+                <rect x="29" y="19" width="6" height="23" rx="1.5" fill="#FBBF24"/>
+                <rect x="37" y="29" width="6" height="13" rx="1.5" fill="#93C5FD"/>
+              </svg>
+              <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;">Arkavathi Connect</span>
+            </div>
+            <div class="live-pill"><span class="pulse-dot"></span>Active Layout</div>
+          </div>
+
+          <div class="hero-copy">
+            <div class="eyebrow">📍 BDA Planned Layout · North Bengaluru</div>
+            <h1>Your Neighborhood,<br/><span>Alive &amp; Connected.</span></h1>
+            <div class="hero-desc">Official BDA circulars, live civic tracking, neighbor polls, and trusted local helpers — all in one resident hub.</div>
+            <div class="chip-row">
+              <div class="glass-chip">🏛️ BDA &amp; e-Khata</div>
+              <div class="glass-chip">🛠️ Civic Issues</div>
+              <div class="glass-chip">🗳️ Polls &amp; Events</div>
+              <div class="glass-chip">🤝 Local Helpers</div>
+            </div>
+          </div>
+
+          <div class="bottom-sheet">
+            <div class="sheet-stats">
+              <div class="stat-cell"><div class="stat-num">640+</div><div class="stat-lbl">BDA Sites</div></div>
+              <div class="stat-cell"><div class="stat-num">100%</div><div class="stat-lbl">Verified Residents</div></div>
+              <div class="stat-cell"><div class="stat-num">Zero</div><div class="stat-lbl">Brokerage / Spam</div></div>
+            </div>
+            <div class="btn-primary-a">Login to Your Site →</div>
+            <div class="btn-secondary-a">New Owner or Tenant? Register Free</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-note"><strong>Inspired by Nextdoor.</strong> Warm sunlit neighborhood photo immediately communicates community pride &amp; energy; crisp white bottom sheet keeps CTAs effortless.</div>
+    </div>
+
+    <!-- ==================== OPTION B ==================== -->
+    <div class="col">
+      <div class="col-label">
+        <span class="col-name">Option B · Scenic Carousel</span>
+        <span class="col-tag">MyGate / NoBrokerHood</span>
+      </div>
+      <div class="phone">
+        <div class="status-bar" style="color:#FFFFFF;"><span>9:41</span><span>5G · 100%</span></div>
+        <div class="design-b">
+          <div class="curved-hero">
+            <img src="../../assets/images/arkavathi/jakkur_lake_park.png" alt="Jakkur Lake Sunrise" />
+            <div class="curved-overlay"></div>
+            <div class="hero-top">
+              <div class="brand-white">
+                <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+                  <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" stroke="#FFFFFF" stroke-width="3" fill="rgba(23,48,84,0.65)"/>
+                  <rect x="21" y="26" width="6" height="16" rx="1.5" fill="#FFFFFF"/>
+                  <rect x="29" y="19" width="6" height="23" rx="1.5" fill="#FBBF24"/>
+                  <rect x="37" y="29" width="6" height="13" rx="1.5" fill="#5EEAD4"/>
+                </svg>
+                Arkavathi Connect
+              </div>
+              <div class="lang-chip">EN / ಕನ್ನಡ</div>
+            </div>
+            <div class="hero-caption">
+              <div class="tag">BDA Layout · Bengaluru 560064</div>
+              <h2>Everything your plot &amp; family need in one app</h2>
+            </div>
+          </div>
+
+          <div class="body-b">
+            <div class="dots">
+              <div class="dot active"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+
+            <div class="feature-list">
+              <div class="feat-row">
+                <div class="feat-ic amber">📢</div>
+                <div>
+                  <div class="feat-title">BDA Circulars &amp; e-Khata Tracker</div>
+                  <div class="feat-sub">Roads, Cauvery Stage V, UGD &amp; official portal alerts</div>
+                </div>
+              </div>
+              <div class="feat-row">
+                <div class="feat-ic emerald">🗳️</div>
+                <div>
+                  <div class="feat-title">Raise Civic Issues &amp; Cast Votes</div>
+                  <div class="feat-sub">Direct BDA/BBMP portal filing + 1-site-1-vote polls</div>
+                </div>
+              </div>
+              <div class="feat-row">
+                <div class="feat-ic blue">🤝</div>
+                <div>
+                  <div class="feat-title">Trusted Helpers &amp; Buy/Sell Board</div>
+                  <div class="feat-sub">Neighbor-vouched plumbers, cooks, rentals &amp; plots</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cta-stack-b">
+              <div class="btn-b-main">Login</div>
+              <div class="btn-b-sub">New Resident? Create Account</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-note"><strong>Inspired by MyGate &amp; NoBrokerHood.</strong> Swipeable sunrise banner (Jakkur Lake + Layout Avenues) with clean, scannable value cards &amp; EN/ಕನ್ನಡ toggle right up front.</div>
+    </div>
+
+    <!-- ==================== OPTION C ==================== -->
+    <div class="col">
+      <div class="col-label">
+        <span class="col-name">Option C · Electric Bento</span>
+        <span class="col-tag">Modern Civic Pulse</span>
+      </div>
+      <div class="phone">
+        <div class="status-bar" style="color:#FFFFFF;"><span>9:41</span><span>5G · 100%</span></div>
+        <div class="design-c">
+          <div class="orb-1"></div>
+          <div class="orb-2"></div>
+
+          <div class="c-head">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;">
+                <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+                  <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" stroke="#FBBF24" stroke-width="3" fill="none"/>
+                  <rect x="21" y="26" width="6" height="16" rx="1.5" fill="#FFFFFF"/>
+                  <rect x="29" y="19" width="6" height="23" rx="1.5" fill="#FBBF24"/>
+                  <rect x="37" y="29" width="6" height="13" rx="1.5" fill="#5EEAD4"/>
+                </svg>
+              </div>
+              <div>
+                <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;">Arkavathi Connect</div>
+                <div style="font-size:11px;color:#94A3B8;">North Bengaluru · 560064</div>
+              </div>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:#FDE68A;background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.35);padding:5px 10px;border-radius:999px;">BDA Layout</div>
+          </div>
+
+          <div class="c-title-block">
+            <div class="c-kicker">Owners &amp; Residents Hub</div>
+            <h1>Smart Living for<br/>Arkavathi Layout.</h1>
+            <p>Stay ahead of civic updates, connect with verified neighbors, and shape your layout together.</p>
+          </div>
+
+          <div class="bento-grid">
+            <div class="bento-card wide">
+              <img src="../../assets/images/arkavathi/arkavathi_now_2026.png" alt="Arkavathi Avenue" />
+              <div class="wide-cap">
+                <span class="bento-pill pill-gold" style="align-self:flex-start;">LIVE INFRA TRACKER</span>
+                <div class="bento-h" style="font-size:16px;">Roads 78% · Cauvery 65% · Lights 85%</div>
+                <div class="mini-bar-wrap"><div class="mini-bar-bg"><div class="mini-bar-fill"></div></div></div>
+              </div>
+            </div>
+            <div class="bento-card">
+              <span class="bento-pill pill-teal">BDA &amp; BBMP</span>
+              <div class="bento-h">e-Khata &amp; Alerts</div>
+              <div class="bento-p">Official circulars &amp; 1-tap BDA portal filing</div>
+            </div>
+            <div class="bento-card">
+              <span class="bento-pill pill-sky">COMMUNITY</span>
+              <div class="bento-h">Polls &amp; Events</div>
+              <div class="bento-p">Vote on layout priorities &amp; weekend drives</div>
+            </div>
+            <div class="bento-card">
+              <span class="bento-pill pill-rose">LOCAL HELP</span>
+              <div class="bento-h">Trusted Helpers</div>
+              <div class="bento-p">Neighbor-vouched plumbers, cooks &amp; drivers</div>
+            </div>
+            <div class="bento-card">
+              <span class="bento-pill pill-gold">DIRECTORY</span>
+              <div class="bento-h">Owner &amp; Tenant</div>
+              <div class="bento-p">Verified site logins &amp; rental board</div>
+            </div>
+          </div>
+
+          <div class="cta-c">
+            <div class="btn-c-gold">Sign In →</div>
+            <div class="btn-c-ghost">New Resident? Register Account</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-note"><strong>Inspired by modern Bento &amp; fintech launches.</strong> Bold midnight-indigo gradient + warm amber CTA + live preview mosaic — looks ultra-premium on both phone and desktop web!</div>
+    </div>
+  </div>
+</body>
+</html>

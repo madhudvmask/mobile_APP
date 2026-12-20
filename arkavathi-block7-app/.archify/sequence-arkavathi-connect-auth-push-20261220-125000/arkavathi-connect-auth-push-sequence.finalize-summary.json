@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\sequence-arkavathi-connect-auth-push-20261220-125000\\candidate.json",
+    "sha256": "56d7a16849668370fdf5612ab71748d4c3c832c351ab662a650121076ae30e65",
+    "bytes": 4879
+  },
+  "artifact": {
+    "path": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\sequence-arkavathi-connect-auth-push-20261220-125000\\arkavathi-connect-auth-push-sequence.html",
+    "sha256": "804740fb0e37339403fec1721b849b1b70e95945a413db9021906b5b702a9716",
+    "bytes": 838933
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\sequence-arkavathi-connect-auth-push-20261220-125000\\arkavathi-connect-auth-push-sequence.finalize.json",
+    "summaryReceipt": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\sequence-arkavathi-connect-auth-push-20261220-125000\\arkavathi-connect-auth-push-sequence.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\sequence-arkavathi-connect-auth-push-20261220-125000\\arkavathi-connect-auth-push-sequence.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 14372,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

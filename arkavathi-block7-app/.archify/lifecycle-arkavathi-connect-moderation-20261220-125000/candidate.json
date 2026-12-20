@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Arkavathi Connect — Civic Issue & UGC Moderation Lifecycle",
+    "output": ".archify/lifecycle-arkavathi-connect-moderation-20261220-125000/arkavathi-connect-moderation-lifecycle.html",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase"
+  },
+  "mainPath": ["submitted", "triage", "in_progress", "resolved"],
+  "states": [
+    { "id": "submitted", "type": "start", "label": "Submitted (Open)", "sublabel": "complaint / post created", "tag": "open", "step": "01" },
+    { "id": "triage", "type": "decision", "label": "Committee Triage", "sublabel": "priority & authority check", "tag": "review", "step": "02" },
+    { "id": "in_progress", "type": "active", "label": "In Progress", "sublabel": "adminRemark + FCM push", "tag": "working", "step": "03" },
+    { "id": "resolved", "type": "success", "label": "Resolved", "sublabel": "site notified & closed", "tag": "terminal", "step": "04" },
+    { "id": "civic_escalated", "type": "waiting", "label": "Civic Portal Filed", "sublabel": "BDA / BBMP / BWSSB / BESCOM", "tag": "external" },
+    { "id": "flagged", "type": "waiting", "label": "Flagged (UGC)", "sublabel": "POST /api/reports -> Open", "tag": "moderation" },
+    { "id": "reviewed", "type": "success", "label": "Report Reviewed", "sublabel": "content edited / removed", "tag": "terminal" },
+    { "id": "dismissed", "type": "neutral", "label": "Report Dismissed", "sublabel": "no policy violation", "tag": "terminal" }
+  ],
+  "transitions": [
+    { "id": "sub-triage", "from": "submitted", "to": "triage", "label": "appears in /admin" },
+    { "id": "triage-progress", "from": "triage", "to": "in_progress", "label": "assign + remark" },
+    { "id": "progress-resolved", "from": "in_progress", "to": "resolved", "label": "mark Resolved" },
+    { "id": "triage-resolved", "from": "triage", "to": "resolved", "label": "quick resolve", "variant": "dashed" },
+    { "id": "progress-civic", "from": "in_progress", "to": "civic_escalated", "label": "file official ticket", "variant": "dashed" },
+    { "id": "civic-resolved", "from": "civic_escalated", "to": "resolved", "label": "agency resolved" },
+    { "id": "sub-flagged", "from": "submitted", "to": "flagged", "label": "resident flags UGC", "variant": "security" },
+    { "id": "flagged-reviewed", "from": "flagged", "to": "reviewed", "label": "mark Reviewed", "variant": "security" },
+    { "id": "flagged-dismissed", "from": "flagged", "to": "dismissed", "label": "mark Dismissed", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Civic Issue Tracking",
+      "items": [
+        "Complaints move Open -> In Progress -> Resolved via PATCH /api/admin/complaints/:id",
+        "Status or adminRemark updates auto-push high-priority SITE_ALL notifications",
+        "Supports optional escalation to BDA, BBMP, BWSSB, or BESCOM portals"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Play Store UGC Moderation",
+      "items": [
+        "Residents flag listings, buy/sell items, or help posts via POST /api/reports",
+        "Reports queue in content_reports with status Open for Committee review",
+        "Admins resolve reports to Reviewed or Dismissed via /api/admin/reports/:id"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Listing & Payment Parity",
+      "items": [
+        "Property listings follow Pending -> Approved / Rejected -> Closed (Sold/Rented)",
+        "Maintenance payment proofs follow Pending -> Approved (+PDF receipt) / Rejected",
+        "All moderation actions are gated behind requireAdmin JWT middleware"
+      ]
+    }
+  ]
+}

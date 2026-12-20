@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chamundi Greens — Association Walkthrough Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 14mm 15mm 15mm;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      :root {
+        --forest-dark: #143e26;
+        --forest: #184b2e;
+        --forest-soft: #2b6845;
+        --sage: #eaf3ed;
+        --bg: #f8faf8;
+        --ink: #16221b;
+        --muted: #56675d;
+        --border: #dce6df;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        color: var(--ink);
+        font-size: 11px;
+        line-height: 1.55;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #123822 0%, #1d5737 100%);
+        color: #ffffff;
+        border-radius: 16px;
+        padding: 22px 24px;
+        margin-bottom: 18px;
+      }
+
+      .hero-kicker {
+        display: inline-block;
+        font-size: 9.5px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        background: rgba(255, 255, 255, 0.14);
+        padding: 4px 10px;
+        border-radius: 999px;
+        color: #d6eadc;
+        margin-bottom: 10px;
+      }
+
+      .hero h1 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 25px;
+        line-height: 1.18;
+        margin-bottom: 6px;
+      }
+
+      .hero p {
+        font-size: 12px;
+        color: #d7e9dc;
+        margin-bottom: 12px;
+      }
+
+      .hero-meta {
+        font-size: 10px;
+        color: #b8d5c0;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+        padding-top: 8px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 16.5px;
+        color: var(--forest-dark);
+        margin: 16px 0 8px;
+        padding-bottom: 4px;
+        border-bottom: 1.5px solid var(--border);
+        page-break-after: avoid;
+      }
+
+      .two-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+        page-break-inside: avoid;
+      }
+
+      .card h3 {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--forest);
+        margin-bottom: 4px;
+      }
+
+      .callout {
+        background: var(--sage);
+        border-left: 4px solid var(--forest);
+        border-radius: 8px;
+        padding: 10px 13px;
+        margin: 10px 0 14px;
+        font-size: 11px;
+        color: var(--forest-dark);
+        page-break-inside: avoid;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+
+      .feature-box {
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 10px 12px;
+        background: #ffffff;
+        page-break-inside: avoid;
+      }
+
+      .feature-box .tag {
+        display: inline-block;
+        background: var(--sage);
+        color: var(--forest);
+        font-size: 9px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        padding: 2px 7px;
+        border-radius: 6px;
+        margin-bottom: 5px;
+      }
+
+      .feature-box h4 {
+        font-size: 11.8px;
+        font-weight: 800;
+        color: var(--ink);
+        margin-bottom: 3px;
+      }
+
+      .feature-box p {
+        font-size: 10.4px;
+        color: var(--muted);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10.4px;
+        margin-top: 6px;
+      }
+
+      th {
+        background: var(--forest-dark);
+        color: #ffffff;
+        text-align: left;
+        padding: 7px 10px;
+        font-size: 10px;
+        letter-spacing: 0.3px;
+      }
+
+      td {
+        padding: 7px 10px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+
+      tr:nth-child(even) td {
+        background: #fafcfa;
+      }
+
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      .demo-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .demo-step {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        page-break-inside: avoid;
+      }
+
+      .step-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--forest);
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      .step-body strong {
+        display: block;
+        font-size: 11.5px;
+        color: var(--forest-dark);
+        margin-bottom: 2px;
+      }
+
+      .step-body p {
+        font-size: 10.4px;
+        color: var(--muted);
+      }
+
+      .code-pill {
+        display: inline-block;
+        background: var(--sage);
+        color: var(--forest-dark);
+        font-weight: 700;
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 10px;
+      }
+
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .faq-item {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 9px 12px;
+        page-break-inside: avoid;
+      }
+
+      .faq-item strong {
+        display: block;
+        font-size: 11px;
+        color: var(--forest-dark);
+        margin-bottom: 2px;
+      }
+
+      .faq-item p {
+        font-size: 10.3px;
+        color: var(--muted);
+      }
+
+      .footer {
+        margin-top: 16px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-size: 9.5px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <div class="hero">
+      <div class="hero-kicker">🌿 Simple Committee Walkthrough Guide</div>
+      <h1>Chamundi Greens Mobile App &amp; Admin Portal</h1>
+      <p>
+        An easy, non-technical guide for Association Committee Members to understand how the new resident app
+        and management dashboard help run our 45-acre, 827-plot layout smoothly.
+      </p>
+      <div class="hero-meta">
+        <span>Chamundi Greens Layout Welfare Association · M Hosahalli, Bengaluru 562149</span>
+        <span>cglwa0625@gmail.com</span>
+      </div>
+    </div>
+
+    <!-- SECTION 1 -->
+    <h2>1. What Is This System? (In Simple Words)</h2>
+    <div class="two-cards">
+      <div class="card">
+        <h3>📱 Part 1: Resident Mobile App (Android &amp; iOS)</h3>
+        <p>
+          A clean, easy-to-use phone app for every plot owner and resident. Families can check their maintenance
+          status, upload UPI payment proof, download official PDF receipts, read notices, raise complaints,
+          view monthly accounts, vote in layout polls, and issue visitor or truck gate passes — in both
+          <strong>English and ಕನ್ನಡ (Kannada)</strong>.
+        </p>
+      </div>
+      <div class="card">
+        <h3>💻 Part 2: Committee Admin Portal (Web Dashboard)</h3>
+        <p>
+          A private dashboard only for the President, Treasurer, and Secretary. Manage all 827 plots, verify
+          payment proofs in one click, send <strong>WhatsApp payment reminders</strong> to Due sites, reply to
+          resident complaints, post notices, record monthly income &amp; expenses, and download the complete
+          <strong>Excel sheet</strong> anytime.
+        </p>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>Automatic Instant Sync:</strong> Whenever the committee marks a plot as Paid, posts a notice, or
+      replies to a complaint in the Admin Portal, residents immediately see the update on their mobile phones —
+      no manual follow-ups needed.
+    </div>
+
+    <!-- SECTION 2 -->
+    <h2>2. What Residents Can Do on the Mobile App</h2>
+    <div class="feature-grid">
+      <div class="feature-box">
+        <span class="tag">Payments &amp; Receipts</span>
+        <h4>Easy Maintenance Payment + Official PDF Receipt</h4>
+        <p>
+          Shows yearly dues (₹1,000), one-tap UPI ID copy, and SBI Bank details. Residents upload their UTR
+          reference or screenshot; once approved by the Treasurer, an official numbered <strong>PDF Receipt</strong>
+          unlocks instantly inside the app.
+        </p>
+      </div>
+      <div class="feature-box">
+        <span class="tag">Transparency</span>
+        <h4>Live Paid List &amp; Owner Details</h4>
+        <p>
+          Search any site number or owner name to view Paid / Due status. Tapping any site shows owner photo,
+          Plot Status (<em>Occupied, Vacant, Construction, Rented</em>), phone with one-tap Call, and paid date.
+        </p>
+      </div>
+      <div class="feature-box">
+        <span class="tag">Resident Care</span>
+        <h4>Organized Complaints &amp; Official Replies</h4>
+        <p>
+          No more issues getting buried in WhatsApp chats. Residents submit Water, Road, Street Light, or
+          Garbage complaints with photos, receive a ticket number, and track committee replies live.
+        </p>
+      </div>
+      <div class="feature-box">
+        <span class="tag">Accounts &amp; Trust</span>
+        <h4>Monthly Income &amp; Expense Ledger + Documents</h4>
+        <p>
+          Full transparency of association collections vs. layout spending (security, borewell, street lights,
+          parks) with bill photos, plus a Documents section for Bylaws, AGM Minutes, and Forms.
+        </p>
+      </div>
+      <div class="feature-box">
+        <span class="tag">Community Voice</span>
+        <h4>Layout Polls (1 Vote / Site) &amp; Events Gallery</h4>
+        <p>
+          Fair digital voting on layout decisions (strictly 1 vote per plot number) with live results, plus
+          upcoming AGM dates and photos of festivals or road/park improvement work.
+        </p>
+      </div>
+      <div class="feature-box">
+        <span class="tag">Security &amp; Property Board</span>
+        <h4>Gate Pass, Rent &amp; Sell Board, Numbers &amp; Kannada</h4>
+        <p>
+          Issue Gate Pass codes for visitors/trucks, post verified <strong>For Rent / For Sale</strong> listings
+          (committee-approved, direct owner Call &amp; WhatsApp, zero brokerage), zoom into the Layout Map, and switch to <strong>ಕನ್ನಡ</strong> anytime.
+        </p>
+      </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page-break"></div>
+
+    <h2>3. What the Committee Can Do in the Admin Portal</h2>
+    <p style="color: var(--muted); margin-bottom: 6px;">
+      Committee members sign in securely on any laptop or mobile browser using their assigned account
+      (<span class="code-pill">admin</span>, <span class="code-pill">treasurer</span>, or <span class="code-pill">secretary</span>).
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Admin Tab</th>
+          <th>Simple Everyday Actions for Committee Members</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Overview</strong></td>
+          <td>One-glance summary: Total Sites, Paid vs. Due count, Pending Payment Approvals, Net Association Fund balance, Active Gate Passes, and Open Complaints.</td>
+        </tr>
+        <tr>
+          <td><strong>Residents &amp; Paid List</strong></td>
+          <td>Search/filter sites by Paid, Due, or Plot Status. Add or edit owners, upload photos, toggle Paid/Due, download any site's PDF receipt, or click the green <strong>WhatsApp</strong> button on any Due site to send a polite pre-filled reminder.</td>
+        </tr>
+        <tr>
+          <td><strong>Payment Approvals</strong></td>
+          <td>Review UTR numbers and payment screenshots submitted by residents. Clicking <strong>Approve &amp; Issue Receipt</strong> automatically marks the site Paid, logs the income in Accounts, and unlocks the PDF receipt for the resident.</td>
+        </tr>
+        <tr>
+          <td><strong>Accounts &amp; Docs</strong></td>
+          <td>Record monthly maintenance income and layout expenses (with optional bill photo), and upload official Bylaws, AGM Minutes, or Certificates to the resident Documents Vault.</td>
+        </tr>
+        <tr>
+          <td><strong>Complaints Inbox</strong></td>
+          <td>Read all resident complaints with attached photos, update status (<em>Submitted → In Progress → Resolved</em>), and post replies that appear immediately on the resident's phone.</td>
+        </tr>
+        <tr>
+          <td><strong>Polls &amp; Events</strong></td>
+          <td>Create layout polls, view real-time vote breakdowns, close polls anytime, and upload event announcements or community photos.</td>
+        </tr>
+        <tr>
+          <td><strong>Gate Passes</strong></td>
+          <td>View active visitor, delivery, and construction truck passes issued by residents; mark them <em>Checked In</em> or <em>Completed</em> at the gate.</td>
+        </tr>
+        <tr>
+          <td><strong>Rent &amp; Sell Board</strong></td>
+          <td>Approve or reject house rental &amp; plot-for-sale posts submitted by verified owners before they go live (keeps outside brokers out), mark deals <em>Rented / Sold</em>, or post on behalf of senior owners.</td>
+        </tr>
+        <tr>
+          <td><strong>Community Buy &amp; Sell</strong></td>
+          <td>View household items (<em>cycles, tables, appliances, giveaways</em>) published instantly by neighbors; mark items <em>Sold</em> or click <strong>Delete</strong> anytime to remove inappropriate posts.</td>
+        </tr>
+        <tr>
+          <td><strong>Notices, Committee &amp; Settings</strong></td>
+          <td>Publish official notices, update committee photos &amp; phone numbers, manage Helpful Numbers and Rules, upload an updated Layout Map, and update UPI / maintenance fee settings.</td>
+        </tr>
+        <tr>
+          <td><strong>Download Excel (.xlsx)</strong></td>
+          <td>One-click export of all records (Residents, Payments, Accounts, Complaints, Polls, Gate Passes) into a clean, multi-sheet Excel file anytime.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- SECTION 4 -->
+    <h2>4. 5-Minute Live Walkthrough Script (For Your Committee Meeting)</h2>
+    <div class="demo-steps">
+      <div class="demo-step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Start on the Mobile App — Resident Experience (2 mins)</strong>
+          <p>
+            Open the app → tap <strong>Login</strong> → sign in with <span class="code-pill">A-42</span> / <span class="code-pill">123456</span> (Due resident).
+            Show the Home dashboard, tap <strong>Pay</strong> (UPI copy + Submit UTR Proof), tap <strong>Paid list</strong> → open <strong>A-40</strong> to show Owner Details &amp; Plot Status.
+          </p>
+        </div>
+      </div>
+      <div class="demo-step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Show New Community Features &amp; Kannada Support (1 min)</strong>
+          <p>
+            Tap <strong>More</strong> → toggle <strong>EN / ಕನ್ನಡ</strong> so members see Kannada labels instantly.
+            Briefly open <strong>Accounts &amp; Documents</strong>, cast a live vote in <strong>Polls &amp; Events</strong>, and show <strong>Gate &amp; Visitor Pass</strong>.
+          </p>
+        </div>
+      </div>
+      <div class="demo-step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Switch to the Admin Portal — Committee Experience (2 mins)</strong>
+          <p>
+            Open <span class="code-pill">http://localhost:4000/admin</span> → sign in with <span class="code-pill">admin</span> / <span class="code-pill">admin123</span>.
+            In <strong>Residents</strong>, filter <em>Due only</em> and click the green <strong>WhatsApp</strong> reminder button. Then open <strong>Payment Approvals</strong>, approve a pending proof, open the generated <strong>PDF Receipt</strong>, and click <strong>Download Excel (.xlsx)</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5 -->
+    <h2>5. Common Questions Committee Members Ask</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <strong>Do we lose our Excel sheets?</strong>
+        <p>Not at all. Click <strong>Download Excel (.xlsx)</strong> anytime to get a fresh, neatly formatted Excel workbook containing all residents, payments, accounts, and complaints.</p>
+      </div>
+      <div class="faq-item">
+        <strong>Does maintenance money go directly to the Association's own bank account?</strong>
+        <p>Yes — 100% directly to Chamundi Greens' own UPI ID or SBI Bank Account. No middleman commission. The resident just submits their UTR/screenshot for Treasurer verification.</p>
+      </div>
+      <div class="faq-item">
+        <strong>Can senior citizens and Kannada-speaking residents use it comfortably?</strong>
+        <p>Yes. Every screen uses large readable text, simple buttons, one-tap calling, and an instant <strong>English / ಕನ್ನಡ</strong> language toggle.</p>
+      </div>
+      <div class="faq-item">
+        <strong>What is needed to roll this out live for all 827 plots?</strong>
+        <p>1) Committee approval of the screens &amp; rules, 2) One-time upload of our verified plot owner Excel list, and 3) Hosting on a small cloud server + Google Play Store publishing (one-time $25 Google fee).</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Chamundi Greens Layout Welfare Association · Walkthrough Guide</span>
+      <span>Resident Mobile App + Committee Admin Portal</span>
+    </div>
+  </body>
+</html>

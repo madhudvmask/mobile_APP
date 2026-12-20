@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "56e22959-1deb-474f-ac63-7467ef55212a",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\architecture-arkavathi-connect-20261220-124500\\candidate.json",
+  "output": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\architecture-arkavathi-connect-20261220-124500\\arkavathi-connect-architecture.html",
+  "specification": {
+    "sha256": "40583e6491720661fd38b53ff654b700d7e7b7983bfb0f859e2e6636f4a7b49a",
+    "bytes": 7034
+  },
+  "artifact": {
+    "sha256": "d8293be076560f01236149e5d7483425774a5b9eed04477f5540bb52e400aed5",
+    "bytes": 846696
+  }
+}

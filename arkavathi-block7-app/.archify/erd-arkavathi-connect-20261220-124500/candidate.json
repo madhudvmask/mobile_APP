@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Arkavathi Connect — Database Schema (25 SQLite Tables)",
+    "locale": "en",
+    "output": ".archify/erd-arkavathi-connect-20261220-124500/arkavathi-connect-erd.html",
+    "quality_profile": "standard",
+    "views": [
+      {
+        "id": "identity",
+        "label": "Identity & Access",
+        "focus": ["admins", "residents", "tenants", "device_tokens"],
+        "note": "Plot owners anchor every site-scoped record via residents.siteNo; tenants link to a siteNo and require owner or admin approval."
+      },
+      {
+        "id": "governance",
+        "label": "Governance & Civic",
+        "focus": ["residents", "polls", "poll_votes", "complaints", "notices", "bda_updates"],
+        "note": "poll_votes enforces 1 vote per BDA site via composite PK (pollId, siteNo); complaints track civic issues."
+      },
+      {
+        "id": "finance",
+        "label": "Finance & Vault",
+        "focus": ["residents", "payments", "ledger", "documents"],
+        "note": "Payments link to residents.siteNo; ledger and documents maintain transparent association records."
+      },
+      {
+        "id": "community",
+        "label": "Community & Safety",
+        "focus": ["residents", "property_listings", "community_items", "help_requests", "local_helpers", "content_reports"],
+        "note": "Resident-only marketplace, trusted local helpers, and UGC moderation reports."
+      },
+      {
+        "id": "alerts",
+        "label": "Notifications & Push",
+        "focus": ["notifications", "notification_reads", "device_tokens", "residents"],
+        "note": "In-app inbox read receipts via composite PK (notificationId, recipientKey) plus FCM device tokens."
+      }
+    ]
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 64,
+    "gapY": 34,
+    "entityW": 236
+  },
+  "entities": [
+    {
+      "id": "admins",
+      "label": "admins",
+      "tag": "identity",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "username", "type": "TEXT", "key": "uk" },
+        { "name": "name", "type": "TEXT" },
+        { "name": "role", "type": "TEXT" },
+        { "name": "passwordHash", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "residents",
+      "label": "residents",
+      "tag": "identity",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        { "name": "siteNo", "type": "TEXT", "key": "pk" },
+        { "name": "name", "type": "TEXT" },
+        { "name": "phone", "type": "TEXT" },
+        { "name": "passwordHash", "type": "TEXT" },
+        { "name": "isPaid", "type": "INTEGER" },
+        { "name": "amount", "type": "REAL" },
+        { "name": "year", "type": "INTEGER" },
+        { "name": "paidOn", "type": "TEXT" },
+        { "name": "photoUrl", "type": "TEXT" },
+        { "name": "plotStatus", "type": "TEXT" },
+        { "name": "approvalStatus", "type": "TEXT" },
+        { "name": "email", "type": "TEXT" },
+        { "name": "alternatePhone", "type": "TEXT" },
+        { "name": "plotDimension", "type": "TEXT" },
+        { "name": "currentAddress", "type": "TEXT" },
+        { "name": "vehicleNo", "type": "TEXT" },
+        { "name": "familyMembers", "type": "TEXT" },
+        { "name": "ownershipProofUrl", "type": "TEXT" },
+        { "name": "registeredAt", "type": "TEXT" },
+        { "name": "reviewedAt", "type": "TEXT" },
+        { "name": "rejectionReason", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "tenants",
+      "label": "tenants",
+      "tag": "identity",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "siteNo", "type": "TEXT", "key": "fk", "references": "residents.siteNo" },
+        { "name": "ownerName", "type": "TEXT" },
+        { "name": "floorUnit", "type": "TEXT" },
+        { "name": "name", "type": "TEXT" },
+        { "name": "phone", "type": "TEXT", "key": "uk" },
+        { "name": "email", "type": "TEXT" },
+        { "name": "vehicleNo", "type": "TEXT" },
+        { "name": "familyMembers", "type": "TEXT" },
+        { "name": "passwordHash", "type": "TEXT" },
+        { "name": "approvalStatus", "type": "TEXT" },
+        { "name": "approvedBy", "type": "TEXT" },
+        { "name": "validUntil", "type": "TEXT" },
+        { "name": "rentalProofUrl", "type": "TEXT" },
+        { "name": "photoUrl", "type": "TEXT" },
+        { "name": "registeredAt", "type": "TEXT" },
+        { "name": "reviewedAt", "type": "TEXT" },
+        { "name": "rejectionReason", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "polls",
+      "label": "polls",
+      "tag": "governance",
+      "row": 0,
+      "col": 1,
+      "width": 258,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "question", "type": "TEXT" },
+        { "name": "description", "type": "TEXT" },
+        { "name": "category", "type": "TEXT" },
+        { "name": "quorumTarget", "type": "INTEGER" },
+        { "name": "hideResultsUntilVoted", "type": "INTEGER" },
+        { "name": "outcomeSummary", "type": "TEXT" },
+        { "name": "optionsJson", "type": "TEXT" },
+        { "name": "status", "type": "TEXT" },
+        { "name": "closesOn", "type": "TEXT" },
+        { "name": "createdAt", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "poll_votes",
+      "label": "poll_votes",
+      "tag": "governance",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        { "name": "pollId", "type": "TEXT", "key": ["pk", "fk"], "references": "polls.id" },
+        { "name": "siteNo", "type": "TEXT", "key": ["pk", "fk"], "references": "residents.siteNo" },
+        { "name": "optionIndex", "type": "INTEGER" },
+        { "name": "comment", "type": "TEXT" },
+        { "name": "upvotesJson", "type": "TEXT" },
+        { "name": "votedAt", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "complaints",
+      "label": "complaints",
+      "tag": "governance",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "siteNo", "type": "TEXT", "key": "fk", "references": "residents.siteNo" },
+        { "name": "residentName", "type": "TEXT" },
+        { "name": "phone", "type": "TEXT" },
+        { "name": "category", "type": "TEXT" },
+        { "name": "subject", "type": "TEXT" },
+        { "name": "description", "type": "TEXT" },
+        { "name": "status", "type": "TEXT" },
+        { "name": "adminRemark", "type": "TEXT" },
+        { "name": "hasPhoto", "type": "INTEGER" },
+        { "name": "photoUrl", "type": "TEXT" },
+        { "name": "createdAt", "type": "TEXT" },
+        { "name": "updatedAt", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "notices",
+      "label": "notices",
+      "tag": "governance",
+      "row": 3,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "title", "type": "TEXT" },
+        { "name": "summary", "type": "TEXT" },
+        { "name": "body", "type": "TEXT" },
+        { "name": "category", "type": "TEXT" },
+        { "name": "location", "type": "TEXT" },
+        { "name": "date", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "bda_updates",
+      "label": "bda_updates",
+      "tag": "governance",
+      "row": 4,
+      "col": 1,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "circularNo", "type": "TEXT" },
+        { "name": "title", "type": "TEXT" },
+        { "name": "category", "type": "TEXT" },
+        { "name": "summary", "type": "TEXT" },
+        { "name": "body", "type": "TEXT" },
+        { "name": "issuedDate", "type": "TEXT" },
+        { "name": "sourceUrl", "type": "TEXT" },
+        { "name": "priority", "type": "TEXT" },
+        { "name": "status", "type": "TEXT" },
+        { "name": "createdAt", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "payments",
+      "label": "payments",
+      "tag": "finance",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "receiptNo", "type": "TEXT" },
+        { "name": "siteNo", "type": "TEXT", "key": "fk", "references": "residents.siteNo" },
+        { "name": "residentName", "type": "TEXT" },
+        { "name": "year", "type": "INTEGER" },
+        { "name": "amount", "type": "REAL" },
+        { "name": "paymentMode", "type": "TEXT" },
+        { "name": "utr", "type": "TEXT" },
+        { "name": "proofUrl", "type": "TEXT" },
+        { "name": "status", "type": "TEXT" },
+        { "name": "adminNote", "type": "TEXT" },
+        { "name": "createdAt", "type": "TEXT" },
+        { "name": "reviewedAt", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "ledger",
+      "label": "ledger",
+      "tag": "finance",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "type", "type": "TEXT" },
+        { "name": "category", "type": "TEXT" },
+        { "name": "title", "type": "TEXT" },
+        { "name": "amount", "type": "REAL" },
+        { "name": "month", "type": "TEXT" },
+        { "name": "date", "type": "TEXT" },
+        { "name": "notes", "type": "TEXT" },
+        { "name": "receiptUrl", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "documents",
+      "label": "documents",
+      "tag": "finance",
+      "row": 2,
+      "col": 2,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "title", "type": "TEXT" },
+        { "name": "category", "type": "TEXT" },
+        { "name": "description", "type": "TEXT" },
+        { "name": "fileUrl", "type": "TEXT" },
+        { "name": "uploadedAt", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "property_listings",
+      "label": "property_listings",
+      "tag": "community",
+      "row": 0,
+      "col": 3,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "siteNo", "type": "TEXT", "key": "fk", "references": "residents.siteNo" },
+        { "name": "ownerName", "type": "TEXT" },
+        { "name": "contactPhone", "type": "TEXT" },
+        { "name": "listingType", "type": "TEXT" },
+        { "name": "propertyType", "type": "TEXT" },
+        { "name": "title", "type": "TEXT" },
+        { "name": "price", "type": "TEXT" },
+        { "name": "dimensions", "type": "TEXT" },
+        { "name": "description", "type": "TEXT" },
+        { "name": "photoUrl", "type": "TEXT" },
+        { "name": "photosJson", "type": "TEXT" },
+        { "name": "status", "type": "TEXT" },
+        { "name": "adminNote", "type": "TEXT" },
+        { "name": "createdAt", "type": "TEXT" },
+        { "name": "reviewedAt", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "community_items",
+      "label": "community_items",
+      "tag": "community",
+      "row": 1,
+      "col": 3,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "siteNo", "type": "TEXT", "key": "fk", "references": "residents.siteNo" },
+        { "name": "ownerName", "type": "TEXT" },
+        { "name": "contactPhone", "type": "TEXT" },
+        { "name": "category", "type": "TEXT" },
+        { "name": "condition", "type": "TEXT" },
+        { "name": "title", "type": "TEXT" },
+        { "name": "price", "type": "TEXT" },
+        { "name": "description", "type": "TEXT" },
+        { "name": "photoUrl", "type": "TEXT" },
+        { "name": "photosJson", "type": "TEXT" },
+        { "name": "status", "type": "TEXT" },
+        { "name": "createdAt", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "help_requests",
+      "label": "help_requests",
+      "tag": "community",
+      "row": 2,
+      "col": 3,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "siteNo", "type": "TEXT", "key": "fk", "references": "residents.siteNo" },
+        { "name": "postedByName", "type": "TEXT" },
+        { "name": "postedByRole", "type": "TEXT" },
+        { "name": "contactPhone", "type": "TEXT" },
+        { "name": "category", "type": "TEXT" },
+        { "name": "jobType", "type": "TEXT" },
+        { "name": "urgency", "type": "TEXT" },
+        { "name": "title", "type": "TEXT" },
+        { "name": "budget", "type": "TEXT" },
+        { "name": "description", "type": "TEXT" },
+        { "name": "status", "type": "TEXT" },
+        { "name": "recommendationsJson", "type": "TEXT" },
+        { "name": "createdAt", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "local_helpers",
+      "label": "local_helpers",
+      "tag": "community",
+      "row": 3,
+      "col": 3,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "category", "type": "TEXT" },
+        { "name": "name", "type": "TEXT" },
+        { "name": "phone", "type": "TEXT" },
+        { "name": "availability", "type": "TEXT" },
+        { "name": "experience", "type": "TEXT" },
+        { "name": "area", "type": "TEXT" },
+        { "name": "notes", "type": "TEXT" },
+        { "name": "addedBySiteNo", "type": "TEXT", "key": "fk", "references": "residents.siteNo" },
+        { "name": "addedByName", "type": "TEXT" },
+        { "name": "vouchedByJson", "type": "TEXT" },
+        { "name": "createdAt", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "events",
+      "label": "events",
+      "tag": "community",
+      "row": 4,
+      "col": 3,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "title", "type": "TEXT" },
+        { "name": "eventDate", "type": "TEXT" },
+        { "name": "location", "type": "TEXT" },
+        { "name": "category", "type": "TEXT" },
+        { "name": "description", "type": "TEXT" },
+        { "name": "photoUrl", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "notifications",
+      "label": "notifications",
+      "tag": "alerts",
+      "row": 0,
+      "col": 4,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "audience", "type": "TEXT" },
+        { "name": "category", "type": "TEXT" },
+        { "name": "title", "type": "TEXT" },
+        { "name": "body", "type": "TEXT" },
+        { "name": "route", "type": "TEXT" },
+        { "name": "refId", "type": "TEXT" },
+        { "name": "priority", "type": "TEXT" },
+        { "name": "createdAt", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "notification_reads",
+      "label": "notification_reads",
+      "tag": "alerts",
+      "row": 1,
+      "col": 4,
+      "attributes": [
+        { "name": "notificationId", "type": "TEXT", "key": ["pk", "fk"], "references": "notifications.id" },
+        { "name": "recipientKey", "type": "TEXT", "key": "pk" },
+        { "name": "readAt", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "device_tokens",
+      "label": "device_tokens",
+      "tag": "alerts",
+      "row": 2,
+      "col": 4,
+      "attributes": [
+        { "name": "token", "type": "TEXT", "key": "pk" },
+        { "name": "recipientKey", "type": "TEXT" },
+        { "name": "role", "type": "TEXT" },
+        { "name": "siteNo", "type": "TEXT", "key": "fk", "references": "residents.siteNo" },
+        { "name": "platform", "type": "TEXT" },
+        { "name": "updatedAt", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "content_reports",
+      "label": "content_reports",
+      "tag": "alerts",
+      "row": 3,
+      "col": 4,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "contentType", "type": "TEXT" },
+        { "name": "contentId", "type": "TEXT" },
+        { "name": "contentTitle", "type": "TEXT" },
+        { "name": "reportedBySiteNo", "type": "TEXT", "key": "fk", "references": "residents.siteNo" },
+        { "name": "reportedByName", "type": "TEXT" },
+        { "name": "reason", "type": "TEXT" },
+        { "name": "details", "type": "TEXT" },
+        { "name": "status", "type": "TEXT" },
+        { "name": "createdAt", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "members",
+      "label": "members",
+      "tag": "directory",
+      "row": 0,
+      "col": 5,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "role", "type": "TEXT" },
+        { "name": "name", "type": "TEXT" },
+        { "name": "phone", "type": "TEXT" },
+        { "name": "description", "type": "TEXT" },
+        { "name": "photoUrl", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "contacts",
+      "label": "contacts",
+      "tag": "directory",
+      "row": 1,
+      "col": 5,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "grp", "type": "TEXT" },
+        { "name": "title", "type": "TEXT" },
+        { "name": "detail", "type": "TEXT" },
+        { "name": "phone", "type": "TEXT" },
+        { "name": "note", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "rules",
+      "label": "rules",
+      "tag": "directory",
+      "row": 2,
+      "col": 5,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "text", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "settings",
+      "label": "settings",
+      "tag": "directory",
+      "row": 3,
+      "col": 5,
+      "attributes": [
+        { "name": "key", "type": "TEXT", "key": "pk" },
+        { "name": "value", "type": "TEXT" }
+      ]
+    },
+    {
+      "id": "gate_passes",
+      "label": "gate_passes",
+      "tag": "directory",
+      "row": 4,
+      "col": 5,
+      "attributes": [
+        { "name": "id", "type": "TEXT", "key": "pk" },
+        { "name": "passCode", "type": "TEXT", "key": "uk" },
+        { "name": "siteNo", "type": "TEXT", "key": "fk", "references": "residents.siteNo" },
+        { "name": "residentName", "type": "TEXT" },
+        { "name": "passType", "type": "TEXT" },
+        { "name": "visitorName", "type": "TEXT" },
+        { "name": "visitorPhone", "type": "TEXT" },
+        { "name": "vehicleNo", "type": "TEXT" },
+        { "name": "validDate", "type": "TEXT" },
+        { "name": "notes", "type": "TEXT" },
+        { "name": "status", "type": "TEXT" },
+        { "name": "createdAt", "type": "TEXT" }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "tenants_resident",
+      "from": "tenants",
+      "to": "residents",
+      "label": "linked to site",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one"
+    },
+    {
+      "id": "poll_votes_poll",
+      "from": "poll_votes",
+      "to": "polls",
+      "label": "votes on",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "poll_votes_resident",
+      "from": "poll_votes",
+      "to": "residents",
+      "label": "1 vote/site",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "complaints_resident",
+      "from": "complaints",
+      "to": "residents",
+      "label": "filed for site",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one"
+    },
+    {
+      "id": "payments_resident",
+      "from": "payments",
+      "to": "residents",
+      "label": "paid for site",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "listings_resident",
+      "from": "property_listings",
+      "to": "residents",
+      "label": "listed by",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "items_resident",
+      "from": "community_items",
+      "to": "residents",
+      "label": "posted by",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "help_resident",
+      "from": "help_requests",
+      "to": "residents",
+      "label": "requested by",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "helpers_resident",
+      "from": "local_helpers",
+      "to": "residents",
+      "label": "added by",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "notif_reads_notif",
+      "from": "notification_reads",
+      "to": "notifications",
+      "label": "read receipt",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "tokens_resident",
+      "from": "device_tokens",
+      "to": "residents",
+      "label": "fcm token",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "reports_resident",
+      "from": "content_reports",
+      "to": "residents",
+      "label": "flagged by",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "gate_passes_resident",
+      "from": "gate_passes",
+      "to": "residents",
+      "label": "legacy site ref",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false,
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Logical Site Hub",
+      "items": [
+        "residents.siteNo is the logical anchor across 11 child tables (enforced in application SQL).",
+        "SQLite runs in WAL mode with PRAGMA foreign_keys = ON; FKs are application-managed for flexible migrations.",
+        "ownershipProofUrl and rentalProofUrl remain empty strings for new registrations (no sensitive doc uploads)."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Composite Keys & Uniqueness",
+      "items": [
+        "poll_votes uses PRIMARY KEY (pollId, siteNo) to guarantee strictly 1 vote per BDA site.",
+        "notification_reads uses PRIMARY KEY (notificationId, recipientKey) for per-user read tracking.",
+        "admins.username, tenants.phone, and gate_passes.passCode carry UNIQUE constraints."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "JSON Columns & Polymorphic Refs",
+      "items": [
+        "optionsJson, upvotesJson, photosJson, recommendationsJson, and vouchedByJson store nested arrays as TEXT.",
+        "content_reports uses (contentType, contentId) to flag property_listings, community_items, or help_requests.",
+        "notifications.audience targets all_residents, owners, tenants, or a specific siteNo / recipientKey."
+      ]
+    }
+  ]
+}

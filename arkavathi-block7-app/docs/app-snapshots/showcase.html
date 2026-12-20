@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chamundi Greens Mobile App — Live Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      :root {
+        --forest-dark: #143e26;
+        --forest: #184b2e;
+        --forest-soft: #2b6845;
+        --sage: #e8f1eb;
+        --ivory: #f8faf7;
+        --ink: #16221b;
+        --muted: #58695f;
+        --border: #dde6e0;
+      }
+
+      body {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--ivory);
+        color: var(--ink);
+      }
+
+      .slide {
+        width: 297mm;
+        height: 210mm;
+        padding: 13mm 16mm 11mm;
+        position: relative;
+        overflow: hidden;
+        page-break-after: always;
+        break-after: page;
+        background: var(--ivory);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      /* ==================== COVER SLIDE ==================== */
+      .slide.cover {
+        background: linear-gradient(135deg, #10331f 0%, #184b2e 55%, #235f3c 100%);
+        color: #ffffff;
+        padding: 16mm 18mm;
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 12mm;
+        align-items: center;
+      }
+
+      .cover::before {
+        content: '';
+        position: absolute;
+        top: -40mm;
+        right: -30mm;
+        width: 140mm;
+        height: 140mm;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .cover-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        color: #d6eadc;
+        margin-bottom: 18px;
+      }
+
+      .cover h1 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 42px;
+        line-height: 1.12;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .cover .subtitle {
+        font-size: 16px;
+        color: #d3e5d8;
+        font-weight: 500;
+        line-height: 1.5;
+        margin-bottom: 24px;
+      }
+
+      .cover-pills {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 26px;
+      }
+
+      .cover-pill {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 12px;
+        padding: 11px 14px;
+      }
+
+      .cover-pill strong {
+        display: block;
+        font-size: 13px;
+        color: #ffffff;
+        margin-bottom: 2px;
+      }
+
+      .cover-pill span {
+        font-size: 11.5px;
+        color: #c5decb;
+      }
+
+      .cover-meta {
+        font-size: 12px;
+        color: #b7d3bf;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        padding-top: 14px;
+        line-height: 1.6;
+      }
+
+      .cover-phones {
+        position: relative;
+        height: 165mm;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero-phone {
+        position: absolute;
+        width: 54mm;
+        border-radius: 18px;
+        background: #0f1712;
+        padding: 5px;
+        box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42);
+        border: 1.5px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .hero-phone img {
+        width: 100%;
+        display: block;
+        border-radius: 13px;
+      }
+
+      .hero-phone.left {
+        left: 0;
+        top: 18mm;
+        transform: rotate(-5deg);
+        width: 48mm;
+        opacity: 0.96;
+      }
+
+      .hero-phone.right {
+        right: 0;
+        top: 20mm;
+        transform: rotate(5deg);
+        width: 48mm;
+        opacity: 0.96;
+      }
+
+      .hero-phone.center {
+        z-index: 3;
+        width: 56mm;
+        top: 8mm;
+      }
+
+      /* ==================== CONTENT SLIDES ==================== */
+      .slide-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        border-bottom: 1.5px solid var(--border);
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+
+      .slide-kicker {
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: var(--forest-soft);
+        margin-bottom: 3px;
+      }
+
+      .slide-title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 25px;
+        color: var(--forest-dark);
+        line-height: 1.15;
+      }
+
+      .brand-tag {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--forest);
+        background: var(--sage);
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+
+      .grid-3 {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12mm;
+        align-items: start;
+      }
+
+      .screen-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .phone-frame {
+        width: 61mm;
+        background: #141c17;
+        padding: 4.5px;
+        border-radius: 17px;
+        box-shadow: 0 12px 28px rgba(20, 62, 38, 0.14);
+        border: 1px solid #2b3830;
+        margin-bottom: 9px;
+      }
+
+      .phone-frame img {
+        width: 100%;
+        height: 130mm;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 13px;
+        display: block;
+      }
+
+      .screen-num {
+        display: inline-block;
+        background: var(--forest);
+        color: #ffffff;
+        font-size: 10px;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 999px;
+        margin-bottom: 4px;
+      }
+
+      .screen-col h3 {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--forest-dark);
+        margin-bottom: 3px;
+      }
+
+      .screen-col p {
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.4;
+        max-width: 72mm;
+      }
+
+      /* ==================== CLOSING SUMMARY CARD ==================== */
+      .admin-card {
+        background: linear-gradient(160deg, #143e26 0%, #1d5636 100%);
+        color: #ffffff;
+        border-radius: 18px;
+        padding: 18px 18px;
+        height: 147mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-align: left;
+        box-shadow: 0 14px 30px rgba(20, 62, 38, 0.16);
+      }
+
+      .admin-card .kicker {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        color: #b7d9c2;
+        margin-bottom: 6px;
+      }
+
+      .admin-card h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 21px;
+        color: #ffffff;
+        margin-bottom: 10px;
+        line-height: 1.2;
+      }
+
+      .admin-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .admin-list li {
+        font-size: 11.5px;
+        line-height: 1.42;
+        color: #e4f1e8;
+        padding-left: 18px;
+        position: relative;
+      }
+
+      .admin-list li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: #7ee3a2;
+        font-weight: 800;
+      }
+
+      .admin-footer-box {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 11px;
+        color: #d7ecdd;
+        line-height: 1.5;
+      }
+
+      .slide-foot {
+        margin-top: auto;
+        padding-top: 6px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section class="slide cover">
+      <div>
+        <div class="cover-badge">🌿 Official Resident Mobile App · Live Android Build</div>
+        <h1>Chamundi Greens</h1>
+        <p class="subtitle">
+          Layout Welfare Association — Resident Mobile Application Showcase.<br />
+          Live snapshots captured directly from the running Android application.
+        </p>
+
+        <div class="cover-pills">
+          <div class="cover-pill">
+            <strong>17 Live App Screens</strong>
+            <span>Complete resident journey end-to-end</span>
+          </div>
+          <div class="cover-pill">
+            <strong>Android &amp; iOS Ready</strong>
+            <span>Built with Flutter for fast native feel</span>
+          </div>
+          <div class="cover-pill">
+            <strong>Live Excel Admin Portal</strong>
+            <span>Instant sync for Paid List, Notices &amp; Replies</span>
+          </div>
+          <div class="cover-pill">
+            <strong>UPI &amp; WhatsApp Reminders</strong>
+            <span>One-click due reminders &amp; easy bill payment</span>
+          </div>
+        </div>
+
+        <div class="cover-meta">
+          <strong>Chamundi Greens Layout Welfare Association</strong><br />
+          M Hosahalli, Bengaluru, Karnataka 562149 · cglwa0625@gmail.com<br />
+          Prepared for Association Committee Review
+        </div>
+      </div>
+
+      <div class="cover-phones">
+        <div class="hero-phone left">
+          <img src="01-landing.png" alt="Landing Screen" />
+        </div>
+        <div class="hero-phone center">
+          <img src="04-home.png" alt="Home Dashboard" />
+        </div>
+        <div class="hero-phone right">
+          <img src="08b-paid-owner-detail.png" alt="Owner Detail Modal" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: ONBOARDING & ACCESS ==================== -->
+    <section class="slide">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Section 01 · Getting Started</div>
+          <div class="slide-title">Welcome, Resident Sign In &amp; Registration</div>
+        </div>
+        <div class="brand-tag">🌿 Chamundi Greens App</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="screen-col">
+          <div class="phone-frame"><img src="01-landing.png" alt="Landing" /></div>
+          <span class="screen-num">Screen 01</span>
+          <h3>Branded Welcome Screen</h3>
+          <p>Clean Chamundi Greens identity with association emblem, location, and direct Login or New Resident registration.</p>
+        </div>
+        <div class="screen-col">
+          <div class="phone-frame"><img src="02-login.png" alt="Login" /></div>
+          <span class="screen-num">Screen 02</span>
+          <h3>Resident Login</h3>
+          <p>Simple login using Site / Plot number and password — connected live to the Association Excel database.</p>
+        </div>
+        <div class="screen-col">
+          <div class="phone-frame"><img src="03-register.png" alt="Register" /></div>
+          <span class="screen-num">Screen 03</span>
+          <h3>New Resident Registration</h3>
+          <p>Plot owners can register their Name, Site No., and Mobile Number in seconds and automatically appear in the Admin Portal.</p>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Chamundi Greens Layout Welfare Association · M Hosahalli, Bengaluru</span>
+        <span>Page 2 of 7</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: HOME & NOTICES ==================== -->
+    <section class="slide">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Section 02 · Daily Resident Experience</div>
+          <div class="slide-title">Home Dashboard &amp; Community Notices</div>
+        </div>
+        <div class="brand-tag">🌿 Chamundi Greens App</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="screen-col">
+          <div class="phone-frame"><img src="04-home.png" alt="Home" /></div>
+          <span class="screen-num">Screen 04</span>
+          <h3>Resident Home Dashboard</h3>
+          <p>Personalized greeting, current maintenance status with Pay Now button, 4 quick-action tiles, and latest notice banner.</p>
+        </div>
+        <div class="screen-col">
+          <div class="phone-frame"><img src="05-notices.png" alt="Notices" /></div>
+          <span class="screen-num">Screen 05</span>
+          <h3>Notices &amp; Meetings Feed</h3>
+          <p>Real-time updates published by the committee — association meetings, maintenance reminders, and road or water work.</p>
+        </div>
+        <div class="screen-col">
+          <div class="phone-frame"><img src="06-notice-detail.png" alt="Notice Detail" /></div>
+          <span class="screen-num">Screen 06</span>
+          <h3>Official Notice Details</h3>
+          <p>Full circular view with category badge, date, venue location, complete agenda, and official Chamundi Greens seal.</p>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Chamundi Greens Layout Welfare Association · M Hosahalli, Bengaluru</span>
+        <span>Page 3 of 7</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: MAINTENANCE & PAID LIST ==================== -->
+    <section class="slide">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Section 03 · Maintenance &amp; Transparency</div>
+          <div class="slide-title">Easy Maintenance Payment &amp; Live Paid List</div>
+        </div>
+        <div class="brand-tag">🌿 Chamundi Greens App</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="screen-col">
+          <div class="phone-frame"><img src="07-pay-bill.png" alt="Pay Bill" /></div>
+          <span class="screen-num">Screen 07</span>
+          <h3>Pay Maintenance (UPI &amp; Bank)</h3>
+          <p>Shows yearly due amount, one-tap UPI ID copy, complete bank transfer details, and quick link to the Paid List.</p>
+        </div>
+        <div class="screen-col">
+          <div class="phone-frame"><img src="08-paid-list.png" alt="Paid List" /></div>
+          <span class="screen-num">Screen 08</span>
+          <h3>Transparent Paid / Due List</h3>
+          <p>Searchable site-by-site payment status highlighting the resident's own plot. Updates instantly when marked Paid by admin.</p>
+        </div>
+        <div class="screen-col">
+          <div class="phone-frame"><img src="08b-paid-owner-detail.png" alt="Owner Details" /></div>
+          <span class="screen-num">Screen 09</span>
+          <h3>Owner Details Sheet</h3>
+          <p>Tap any site in the Paid List to view owner photo, phone number with direct Call button, paid date, amount, and mode.</p>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Chamundi Greens Layout Welfare Association · M Hosahalli, Bengaluru</span>
+        <span>Page 4 of 7</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: COMPLAINTS & PROFILE ==================== -->
+    <section class="slide">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Section 04 · Resident Care &amp; Account</div>
+          <div class="slide-title">Issue Reporting, Committee Replies &amp; Profile</div>
+        </div>
+        <div class="brand-tag">🌿 Chamundi Greens App</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="screen-col">
+          <div class="phone-frame"><img src="11-register-complaint.png" alt="Register Complaint" /></div>
+          <span class="screen-num">Screen 10</span>
+          <h3>Register Complaint</h3>
+          <p>Report Water, Roads, Street lights, or Garbage issues with optional photo upload directly from the resident's phone.</p>
+        </div>
+        <div class="screen-col">
+          <div class="phone-frame"><img src="14-my-complaints.png" alt="My Complaints" /></div>
+          <span class="screen-num">Screen 11</span>
+          <h3>My Complaints &amp; Replies</h3>
+          <p>Track every ticket's live status (Submitted, In Progress, Resolved) and read official committee replies in real time.</p>
+        </div>
+        <div class="screen-col">
+          <div class="phone-frame"><img src="13-profile.png" alt="Profile" /></div>
+          <span class="screen-num">Screen 12</span>
+          <h3>Resident Profile</h3>
+          <p>Upload profile photo, edit name &amp; phone details, check maintenance status, and sync changes immediately to Excel.</p>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Chamundi Greens Layout Welfare Association · M Hosahalli, Bengaluru</span>
+        <span>Page 5 of 7</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: DIRECTORY & SERVICES ==================== -->
+    <section class="slide">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Section 05 · Community Contacts</div>
+          <div class="slide-title">Association Committee, Helplines &amp; Menu</div>
+        </div>
+        <div class="brand-tag">🌿 Chamundi Greens App</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="screen-col">
+          <div class="phone-frame"><img src="09-association.png" alt="Association" /></div>
+          <span class="screen-num">Screen 13</span>
+          <h3>Association &amp; Committee</h3>
+          <p>Association mission, address, email, and complete office-bearer directory with photos and one-tap Call buttons.</p>
+        </div>
+        <div class="screen-col">
+          <div class="phone-frame"><img src="10-helpful-numbers.png" alt="Helpful Numbers" /></div>
+          <span class="screen-num">Screen 14</span>
+          <h3>Helpful &amp; Emergency Numbers</h3>
+          <p>Quick access to Water man, Main Gate Security, President, Garbage, BESCOM, BBMP, Police (100), Fire (101), and Ambulance.</p>
+        </div>
+        <div class="screen-col">
+          <div class="phone-frame"><img src="12-more-menu.png" alt="More Menu" /></div>
+          <span class="screen-num">Screen 15</span>
+          <h3>More Menu Hub</h3>
+          <p>Organized navigation to Association, Helpful Numbers, Paid List, Complaints, Layout Rules, Layout Map, and Profile.</p>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Chamundi Greens Layout Welfare Association · M Hosahalli, Bengaluru</span>
+        <span>Page 6 of 7</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: RULES, MAP & ADMIN BENEFITS ==================== -->
+    <section class="slide">
+      <div class="slide-head">
+        <div>
+          <div class="slide-kicker">Section 06 · Layout Guide &amp; Committee Control</div>
+          <div class="slide-title">Community Rules, Layout Plan &amp; Admin Portal</div>
+        </div>
+        <div class="brand-tag">🌿 Chamundi Greens App</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="screen-col">
+          <div class="phone-frame"><img src="15-rules.png" alt="Rules" /></div>
+          <span class="screen-num">Screen 16</span>
+          <h3>Rules &amp; Guidelines</h3>
+          <p>Clear numbered layout guidelines for parking, debris clearance, quiet hours, waste segregation, and gate security.</p>
+        </div>
+        <div class="screen-col">
+          <div class="phone-frame"><img src="16-layout-map.png" alt="Layout Map" /></div>
+          <span class="screen-num">Screen 17</span>
+          <h3>Interactive Layout Plan</h3>
+          <p>Pinch-to-zoom layout map covering all 45 acres and 827 plots — replaceable anytime from the Admin Portal.</p>
+        </div>
+        <div class="admin-card">
+          <div>
+            <div class="kicker">Included for Committee Members</div>
+            <h3>Branded Admin Dashboard + Live Excel Sync</h3>
+            <ul class="admin-list">
+              <li><strong>Residents &amp; Paid List:</strong> Add/edit plot owners, upload profile photos, and toggle Paid / Due in one click.</li>
+              <li><strong>WhatsApp Payment Reminders:</strong> Built-in green WhatsApp button for every Due resident with pre-filled UPI &amp; Bank reminder text.</li>
+              <li><strong>Complaints Inbox:</strong> View resident photos, update ticket status, and send replies directly to the resident app.</li>
+              <li><strong>Notices, Committee &amp; Rules:</strong> Publish circulars, update office-bearer photos, and upload custom layout maps.</li>
+              <li><strong>Excel Export Anytime:</strong> All data is stored cleanly in <em>chamundi-data.xlsx</em> with one-click download.</li>
+            </ul>
+          </div>
+          <div class="admin-footer-box">
+            <strong>Ready for Association Rollout</strong><br />
+            Android &amp; iOS compatible · Easy committee login (Admin, Treasurer, Secretary) · Zero third-party database cost.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Chamundi Greens Layout Welfare Association · M Hosahalli, Bengaluru</span>
+        <span>Page 7 of 7</span>
+      </div>
+    </section>
+  </body>
+</html>

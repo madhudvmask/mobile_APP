@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "eab80112-6758-47b2-978c-07366ed15dff",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\lifecycle-arkavathi-connect-account-20261220-125000\\candidate.json",
+  "output": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\lifecycle-arkavathi-connect-account-20261220-125000\\arkavathi-connect-account-lifecycle.html",
+  "specification": {
+    "sha256": "d8adbbee0c220924e69ca91fa6f1c0598a77b9fa35ad949147dcd787c7063753",
+    "bytes": 3404
+  },
+  "artifact": {
+    "sha256": "cb58e6c8a23a4410b9a0bf72f1d98430a51b7866d2ddb75465ff696288698799",
+    "bytes": 836799
+  }
+}

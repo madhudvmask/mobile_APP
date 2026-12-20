@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "88c6bc8f-f014-4d30-a641-df03d128f46b",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\lifecycle-arkavathi-connect-moderation-20261220-125000\\candidate.json",
+  "output": "C:\\Users\\madr\\Documents\\arkavathi-block7-app\\.archify\\lifecycle-arkavathi-connect-moderation-20261220-125000\\arkavathi-connect-moderation-lifecycle.html",
+  "specification": {
+    "sha256": "f4865917ce6b2d2efa6e831d077aa10d1e06ea28389a257ee44541f87b68fb2c",
+    "bytes": 3759
+  },
+  "artifact": {
+    "sha256": "f7ecacf6f228ed506ca9aa8c25fa91782351ad5cf18a35f33c2523a6431da8f0",
+    "bytes": 837976
+  }
+}
