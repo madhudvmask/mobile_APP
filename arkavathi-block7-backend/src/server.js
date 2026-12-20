@@ -1,5 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
+// Load .env before any module that reads process.env at import time (auth JWT, FCM, PORT).
+require('./loadEnv');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
